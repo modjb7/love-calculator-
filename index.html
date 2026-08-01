@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>காதல் ஜோடி சோதனை</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@500;600;700;800&family=Catamaran:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root{
+    --maroon:#5C1A32;
+    --coral:#E8604C;
+    --gold:#D8A83A;
+    --cream:#FFF3E0;
+    --rose:#C0447A;
+    --ink:#3A0F1E;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(216,168,58,0.25), transparent 40%),
+      radial-gradient(circle at 85% 85%, rgba(192,68,122,0.35), transparent 45%),
+      linear-gradient(160deg, var(--maroon) 0%, #7A2340 55%, var(--coral) 130%);
+    font-family:'Catamaran', sans-serif;
+    color:var(--cream);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    overflow-x:hidden;
+  }
+  .petal{
+    position:fixed;
+    top:-40px;
+    font-size:18px;
+    opacity:0.6;
+    animation:fall linear infinite;
+    pointer-events:none;
+    z-index:0;
+  }
+  @keyframes fall{
+    to{ transform:translateY(110vh) rotate(360deg); opacity:0; }
+  }
+  .card{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:420px;
+    background:linear-gradient(180deg, rgba(255,243,224,0.08), rgba(255,243,224,0.03));
+    border:1px solid rgba(216,168,58,0.4);
+    border-radius:28px;
+    padding:32px 26px 28px;
+    backdrop-filter:blur(6px);
+    box-shadow:0 20px 60px rgba(0,0,0,0.35);
+  }
+  .kolam-border{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:14px;
+    opacity:0.85;
+  }
+  .kolam-border span{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--gold);
+  }
+  .eyebrow{
+    text-align:center;
+    font-size:13px;
+    letter-spacing:0.12em;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  h1{
+    font-family:'Baloo Thambi 2', cursive;
+    text-align:center;
+    font-size:28px;
+    margin:0 0 4px;
+    color:var(--cream);
+    text-shadow:0 2px 10px rgba(0,0,0,0.3);
+  }
+  .sub{
+    text-align:center;
+    font-size:14px;
+    color:#F3D9C4;
+    margin-bottom:22px;
+  }
+  label{
+    display:block;
+    font-size:13px;
+    margin-bottom:6px;
+    color:var(--gold);
+    font-weight:600;
+  }
+  input{
+    width:100%;
+    padding:12px 14px;
+    border-radius:14px;
+    border:1px solid rgba(216,168,58,0.5);
+    background:rgba(255,243,224,0.08);
+    color:var(--cream);
+    font-family:'Catamaran', sans-serif;
+    font-size:15px;
+    margin-bottom:16px;
+    outline:none;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  input::placeholder{ color:#E8C9B8; opacity:0.6; }
+  input:focus{
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(216,168,58,0.25);
+  }
+  .heart-wrap{
+    display:flex;
+    justify-content:center;
+    margin:22px 0 10px;
+  }
+  .heart-btn{
+    width:88px;height:88px;
+    border-radius:50%;
+    border:none;
+    background:radial-gradient(circle at 35% 30%, #FF6B6B, #C0173A 70%);
+    color:white;
+    font-size:38px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    animation:blink 1.3s ease-in-out infinite;
+    box-shadow:0 0 0 0 rgba(224,32,68,0.6);
+  }
+  @keyframes blink{
+    0%,100%{ transform:scale(1); box-shadow:0 0 0 0 rgba(224,32,68,0.55); }
+    50%{ transform:scale(1.08); box-shadow:0 0 0 18px rgba(224,32,68,0); }
+  }
+  .heart-label{
+    text-align:center;
+    font-size:13px;
+    color:#F3D9C4;
+    margin-bottom:6px;
+  }
+  .result{
+    display:none;
+    margin-top:20px;
+    text-align:center;
+    animation:fadeIn .5s ease;
+  }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  .percent{
+    font-family:'Baloo Thambi 2', cursive;
+    font-size:44px;
+    color:var(--gold);
+    margin:6px 0;
+  }
+  .msg{
+    font-size:15px;
+    line-height:1.6;
+    color:var(--cream);
+    background:rgba(0,0,0,0.15);
+    border-radius:16px;
+    padding:14px 16px;
+    margin-bottom:16px;
+  }
+  .actions{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px;
+    border-radius:14px;
+    border:none;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    text-decoration:none;
+    font-family:'Catamaran', sans-serif;
+  }
+  .btn-whatsapp{ background:#25D366; color:#0b3d1f; }
+  .btn-status{ background:rgba(255,243,224,0.12); color:var(--cream); border:1px solid rgba(216,168,58,0.5); }
+  .btn-avatar{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(90deg, #7A0C1E, #B01E2E, #7A0C1E);
+    background-size:200% 100%;
+    color:var(--cream);
+    text-decoration:none;
+    animation:shimmer 3s linear infinite, glowPulse 1.8s ease-in-out infinite;
+    border:1px solid rgba(255,180,180,0.5);
+    font-size:15px;
+    letter-spacing:0.01em;
+  }
+  .btn-avatar::after{
+    content:"";
+    position:absolute;
+    top:0; left:-60%;
+    width:40%; height:100%;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+    transform:skewX(-20deg);
+    animation:sweep 2.6s ease-in-out infinite;
+  }
+  @keyframes shimmer{
+    0%{ background-position:0% 50%; }
+    100%{ background-position:200% 50%; }
+  }
+  @keyframes glowPulse{
+    0%,100%{ box-shadow:0 0 6px 0 rgba(224,32,68,0.5); }
+    50%{ box-shadow:0 0 18px 4px rgba(224,32,68,0.65); }
+  }
+  @keyframes sweep{
+    0%{ left:-60%; }
+    100%{ left:130%; }
+  }
+  .avatar-note{
+    font-size:11px;
+    color:#F3D9C4;
+    text-align:center;
+    margin-top:6px;
+    opacity:0.8;
+  }
+
+  /* Status viewer overlay */
+  .status-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:20;
+    background:linear-gradient(160deg, var(--maroon), #7A2340 60%, var(--coral));
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .status-card{
+    width:100%;
+    max-width:340px;
+    aspect-ratio:9/16;
+    border-radius:24px;
+    background:rgba(0,0,0,0.25);
+    border:1px solid rgba(216,168,58,0.5);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:28px;
+    text-align:center;
+    gap:14px;
+    overflow-y:auto;
+  }
+  .status-names{
+    font-family:'Baloo Thambi 2', cursive;
+    font-size:22px;
+    color:var(--cream);
+  }
+  .status-percent{
+    font-family:'Baloo Thambi 2', cursive;
+    font-size:56px;
+    color:var(--gold);
+  }
+  .status-msg{
+    font-size:14px;
+    color:#F3D9C4;
+    line-height:1.5;
+  }
+  .status-actions{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    width:100%;
+    margin-top:8px;
+  }
+  .status-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px;
+    border-radius:14px;
+    border:none;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+    text-decoration:none;
+    font-family:'Catamaran', sans-serif;
+  }
+  .status-btn-whatsapp{ background:#25D366; color:#0b3d1f; }
+  .status-btn-github{
+    background:rgba(255,243,224,0.12);
+    color:var(--cream);
+    border:1px solid rgba(216,168,58,0.5);
+  }
+  .close-status{
+    margin-top:6px;
+    background:transparent;
+    color:var(--cream);
+    border:1px solid rgba(216,168,58,0.5);
+    padding:10px 20px;
+    border-radius:12px;
+    font-size:13px;
+    cursor:pointer;
+  }
+  .footer-link{
+    text-align:center;
+    font-size:12px;
+    color:#F3D9C4;
+    margin-top:16px;
+    opacity:0.8;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="kolam-border"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="eyebrow">உங்கள் காதலை சோதிக்க</div>
+  <h1>காதல் ஜோடி சோதனை</h1>
+  <div class="sub">பெயர்களை போட்டு கீழே இருக்கும் ❤️ ஐ கிளிக் செய்யுங்க</div>
+
+  <label for="name1">உங்கள் பெயர்</label>
+  <input id="name1" type="text" placeholder="எ.கா. கார்த்திக்">
+
+  <label for="name2">துணையின் பெயர்</label>
+  <input id="name2" type="text" placeholder="எ.கா. மீனா">
+
+  <div class="heart-wrap">
+    <button class="heart-btn" onclick="calculate()">❤️</button>
+  </div>
+  <div class="heart-label">சோதிக்க இங்கே கிளிக் செய்யுங்க</div>
+
+  <div class="result" id="result">
+    <div class="percent" id="percentText">--%</div>
+    <div class="msg" id="msgText"></div>
+    <div class="actions">
+      <a class="btn btn-whatsapp" id="waShare" href="#" target="_blank">💬 WhatsApp-ல் பகிர்</a>
+      <button class="btn btn-status" onclick="openStatus()">📱 Status ஆக பாருங்க</button>
+      <a class="btn btn-avatar" href="https://omg10.com/4/11434970" target="_blank">✨ உங்கள் ஜோடி AI அவதார் பாருங்க</a>
+    </div>
+  </div>
+  <div class="footer-link">Made with ❤️ · உங்க friends-க்கு பகிருங்க</div>
+</div>
+
+<div class="status-overlay" id="statusOverlay">
+  <div class="status-card">
+    <div class="kolam-border"><span></span><span></span><span></span></div>
+    <div class="status-names" id="statusNames"></div>
+    <div class="status-percent" id="statusPercent"></div>
+    <div class="status-msg" id="statusMsg"></div>
+
+    <div class="status-actions">
+      <button class="status-btn status-btn-whatsapp" id="statusWaShare" onclick="shareStatusWithImage()">💬 WhatsApp Status-ல் போடுங்க (photo-டன்)</button>
+      <a class="status-btn status-btn-github" id="statusGithubLink" href="https://modjb7.github.io/love-calculator-/" target="_blank">🔗 LOVE CALCULATER — உங்களுடையதை பாருங்க</a>
+    </div>
+
+    <button class="close-status" onclick="closeStatus()">← முதல் பக்கத்திற்கு</button>
+  </div>
+</div>
+
+<script>
+const messages = [
+  {min:90, text:"அடடா! இது நிலா வரைக்கும் நீளும் காதல் ஜோடி 🌙 எந்த சண்டையும் இந்த காதலை பிரிக்காது!"},
+  {min:75, text:"சூப்பர் மேட்ச்! இந்த ஜோடி ரொம்ப அழகா இருக்கு ❤️ கொஞ்சம் புரிதல் இருந்தா போதும்!"},
+  {min:55, text:"நல்ல ஜோடிதான், ஆனா கொஞ்சம் பொறுமை வேணும் 😅 பேசி புரிஞ்சிக்கோங்க, எல்லாம் சரியாகிடும்!"},
+  {min:35, text:"இது நண்பர்களா, ஜோடியா குழம்புது 😄 நேரம் தான் பதில் சொல்லும்!"},
+  {min:0, text:"அடேங்கப்பா, இன்னும் கொஞ்சம் தெரிஞ்சுக்கோங்க முதல்ல 😜 காதல் நிதானமா வளரட்டும்!"}
+];
+
+// 👉 Change this to your actual GitHub Pages link
+const GITHUB_PAGE_URL = "https://modjb7.github.io/love-calculator-/";
+
+function hashPercent(a,b){
+  const str = (a+b).toLowerCase();
+  let h = 0;
+  for(let i=0;i<str.length;i++){ h = (h*31 + str.charCodeAt(i)) % 101; }
+  return Math.abs(h) % 46 + 55; // keeps it mostly upbeat: 55-100
+}
+
+let lastData = {};
+
+function calculate(){
+  const n1 = document.getElementById('name1').value.trim() || "நீங்க";
+  const n2 = document.getElementById('name2').value.trim() || "உங்க துணை";
+  const pct = hashPercent(n1,n2);
+  const msgObj = messages.find(m => pct >= m.min);
+
+  document.getElementById('percentText').textContent = pct + "%";
+  document.getElementById('msgText').textContent = `${n1} ❤️ ${n2} — ${msgObj.text}`;
+  document.getElementById('result').style.display = 'block';
+
+  const shareText = `${n1} ❤️ ${n2} = ${pct}% காதல் மேட்ச்! ${msgObj.text} நீங்களும் சோதிச்சு பாருங்க 👉 ${GITHUB_PAGE_URL}`;
+  document.getElementById('waShare').href = "https://wa.me/?text=" + encodeURIComponent(shareText);
+
+  lastData = {n1,n2,pct,text:msgObj.text};
+}
+
+let currentShareText = "";
+
+function openStatus(){
+  if(!lastData.n1) return;
+  document.getElementById('statusNames').textContent = `${lastData.n1} ❤️ ${lastData.n2}`;
+  document.getElementById('statusPercent').textContent = lastData.pct + "%";
+  document.getElementById('statusMsg').textContent = lastData.text;
+
+  currentShareText = `${lastData.n1} ❤️ ${lastData.n2} = ${lastData.pct}% காதல் மேட்ச்! ${lastData.text} உங்களுடையதையும் சோதிச்சு பாருங்க 👉 ${GITHUB_PAGE_URL}`;
+
+  // GitHub page link
+  document.getElementById('statusGithubLink').href = GITHUB_PAGE_URL;
+
+  document.getElementById('statusOverlay').style.display = 'flex';
+}
+function closeStatus(){
+  document.getElementById('statusOverlay').style.display = 'none';
+}
+
+async function shareStatusWithImage(){
+  const btn = document.getElementById('statusWaShare');
+  const originalLabel = btn.textContent;
+  const card = document.querySelector('#statusOverlay .status-card');
+
+  // hide action buttons so they don't appear in the screenshot
+  const actionsBlock = document.querySelector('#statusOverlay .status-actions');
+  const closeBtn = document.querySelector('#statusOverlay .close-status');
+  actionsBlock.style.visibility = 'hidden';
+  closeBtn.style.visibility = 'hidden';
+  btn.textContent = 'படம் தயார் ஆகுது...';
+
+  try{
+    const canvas = await html2canvas(card, { backgroundColor: null, scale: 2 });
+    actionsBlock.style.visibility = 'visible';
+    closeBtn.style.visibility = 'visible';
+    btn.textContent = originalLabel;
+
+    canvas.toBlob(async (blob) => {
+      if(!blob) return;
+      const file = new File([blob], "love-match.png", { type: "image/png" });
+
+      // Try native share sheet with the image (works on most mobile browsers)
+      if(navigator.canShare && navigator.canShare({ files:[file] })){
+        try{
+          await navigator.share({
+            files:[file],
+            text: currentShareText,
+            title: "காதல் ஜோடி சோதனை"
+          });
+          return;
+        }catch(err){
+          // user cancelled or share failed — fall through to fallback
+        }
+      }
+
+      // Fallback: download the image + open WhatsApp text share
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = "love-match.png";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      alert("இந்த மொபைலில் நேரடி share ஆகாது, படம் download ஆகிடுச்சு. WhatsApp Status-ல் இந்த படத்தை போடுங்க!");
+      window.open("https://wa.me/?text=" + encodeURIComponent(currentShareText), "_blank");
+    }, "image/png");
+
+  }catch(err){
+    actionsBlock.style.visibility = 'visible';
+    closeBtn.style.visibility = 'visible';
+    btn.textContent = originalLabel;
+    alert("படம் எடுக்க முடியல, text மட்டும் share ஆகுது.");
+    window.open("https://wa.me/?text=" + encodeURIComponent(currentShareText), "_blank");
+  }
+}
+
+// floating petals
+const petalEmojis = ['🌸','❤️','💮'];
+for(let i=0;i<14;i++){
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = petalEmojis[i % petalEmojis.length];
+  p.style.left = Math.random()*100 + 'vw';
+  p.style.animationDuration = (8 + Math.random()*8) + 's';
+  p.style.animationDelay = (Math.random()*8) + 's';
+  p.style.fontSize = (14 + Math.random()*12) + 'px';
+  document.body.appendChild(p);
+}
+</script>
+</body>
+</html>
